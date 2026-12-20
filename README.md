@@ -47,6 +47,13 @@ Nenhum nasceu grande. Cada camada (banco, login, testes, CI, ambiente de teste) 
 | **[Meu Orçamento](https://github.com/CaduCondo/projetoOrcamento)** | Orçamento pessoal num único arquivo HTML, com login e dados na nuvem. Previsto × realizado e 16 gráficos. | 78 testes, testes das regras de segurança do Firestore, E2E em BDD em 3 ambientes, teste de mutação, pipelines de segurança. | [Abrir o app](https://caducondo.github.io/projetoOrcamento/) |
 | **[Painel da Casa](https://github.com/CaduCondo/dashboardAutoCasa)** | Uma tela só para a casa inteira, com planta 3D (Three.js) e Home Assistant por trás. | Modo demonstração, servidor falso do Home Assistant (mock) para testar sem mexer na casa de verdade, CI. | [Ver demonstração](https://caducondo.github.io/dashboardAutoCasa/) |
 
+### 🧪 Outros projetos
+
+| Projeto | O que é | Destaques de qualidade | Acesso |
+|---|---|---|---|
+| **[CineHomeTV](https://github.com/CaduCondo/cineHomeTV)** | Player de mídia para TV (filmes, séries e TV ao vivo a partir da lista M3U do usuário), feito para o controle remoto. | BDD em Robot Framework + Playwright com provedor falso, regras do Firebase testadas, 170+ PRs com CI. | [Ver demonstração](https://caducondo.github.io/cineHomeTV/) |
+| **[siteVendas](https://github.com/CaduCondo/siteVendas)** 🚧 | Comparador de preços de mercado: o menor preço de cada produto, sem mostrar a loja. | BDD com Playwright em API, web e celular, testes de normalização, smoke em produção. | Em construção |
+
 <p align="center">
   <img src="docs/imagens/painel-da-casa.png" width="49%" alt="Painel da Casa">
   <img src="docs/imagens/meu-orcamento.png" width="49%" alt="Meu Orçamento">

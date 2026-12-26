@@ -80,22 +80,22 @@ footer{padding:40px 0;color:var(--mut);text-align:center;border-top:1px solid va
 <text x="442" y="190">Suíte E2E</text><text x="442" y="208" fill="#9aa7c0" font-size="11">Cucumber + Playwright</text>
 <text x="560" y="190">Vercel</text><text x="560" y="208" fill="#9aa7c0" font-size="11">produção</text></g>
 <path d="M135 193h15M255 193h15M375 193h15M495 193h15" stroke="#2ec4b6" stroke-width="2"/>
-<g text-anchor="middle"><text x="110" y="300" font-size="40" font-weight="800" fill="#5b8cff">21</text><text x="110" y="324" fill="#9aa7c0">funcionalidades em BDD</text>
-<text x="320" y="300" font-size="40" font-weight="800" fill="#5b8cff">230+</text><text x="320" y="324" fill="#9aa7c0">cenários Dado/Quando/Então</text>
+<g text-anchor="middle"><text x="110" y="300" font-size="40" font-weight="800" fill="#5b8cff">25</text><text x="110" y="324" fill="#9aa7c0">funcionalidades em BDD</text>
+<text x="320" y="300" font-size="40" font-weight="800" fill="#5b8cff">260+</text><text x="320" y="324" fill="#9aa7c0">cenários Dado/Quando/Então</text>
 <text x="530" y="300" font-size="40" font-weight="800" fill="#5b8cff">2</text><text x="530" y="324" fill="#9aa7c0">ambientes separados</text></g>
 <text x="320" y="370" text-anchor="middle" fill="#9aa7c0" font-size="12">Extras: recibos e relatórios em PDF e Excel, envio de e-mail, permissões por perfil</text>
 </g></svg></div>
 <div><h3>🏢 Gestão de Locação de Imóveis</h3>
-<p>Construí este sistema para o meu pai e a minha irmã administrarem aluguéis. Antes, tudo era feito em planilha e caderno. Ele reúne imóveis, inquilinos, contratos e recebimentos do mês, com multa e juros calculados.</p>
-<ul><li>Cenários escritos em português, na linguagem do negócio</li><li>Testes unitários nas regras de cálculo, onde um centavo errado vira conversa difícil com o inquilino</li><li>Pipeline com smoke curto e suíte completa a cada mudança</li></ul>
+<p>Construí este sistema para o meu pai e a minha irmã administrarem aluguéis. Antes, tudo era feito em planilha e caderno. Ele reúne imóveis, inquilinos, contratos e recebimentos do mês, com multa e juros calculados, rescisão com recibo, cauções e assinatura digital do contrato.</p>
+<ul><li>Cenários escritos em português, na linguagem do negócio</li><li>Cerca de 320 testes unitários nas regras de cálculo, onde um centavo errado vira conversa difícil com o inquilino</li><li>Dois ambientes (teste e produção), cada um com o seu banco, e uma trava no CI que impede um de falar com o banco do outro</li><li>Pipeline com smoke como portão, suíte completa e conferência da produção depois de cada deploy</li></ul>
 <p class="note">Sistema em produção, com dados reais. O código fica privado, mas posso apresentá-lo numa conversa.</p></div>
 </div>
 
 <div class="proj">
 <div class="shot"><img src="imagens/meu-orcamento.png" alt="Tela do mês do Meu Orçamento, com receitas, despesas e saldo"></div>
 <div><h3>💰 Meu Orçamento</h3>
-<p>Um orçamento pessoal num único arquivo HTML, publicado no GitHub Pages, com login e dados no Firebase. Mostra o previsto ao lado do realizado, cobre vários anos e tem 16 gráficos.</p>
-<ul><li>78 testes automáticos e testes das regras de segurança do banco</li><li>E2E em BDD com Playwright nos ambientes local, de teste e publicado</li><li>Teste de mutação: o sistema coloca erros de propósito para ver se os testes percebem</li></ul>
+<p>Um orçamento pessoal num único arquivo HTML, publicado no GitHub Pages, com login e dados no Firebase. Mostra o previsto ao lado do realizado, cobre vários anos e tem 16 gráficos. Funciona sem internet, importa extratos (OFX, CSV e PDF), busca do banco por Open Finance e tem versão em APK para Android.</p>
+<ul><li>294 testes automáticos e 11 testes das regras de segurança do banco</li><li>74 cenários E2E em BDD com Playwright nos ambientes local, de teste e publicado</li><li>Teste de mutação: o sistema coloca erros de propósito para ver se os testes percebem</li></ul>
 <div class="btns"><a class="btn" href="https://caducondo.github.io/projetoOrcamento/">Abrir o app</a><a class="btn alt" href="https://github.com/CaduCondo/projetoOrcamento">Código</a></div></div>
 </div>
 
@@ -103,7 +103,7 @@ footer{padding:40px 0;color:var(--mut);text-align:center;border-top:1px solid va
 <div class="shot"><img src="imagens/painel-da-casa.png" alt="Painel da Casa com câmeras, luzes, piscina, ar-condicionado e cenas"></div>
 <div><h3>🏠 Painel da Casa</h3>
 <p>Eram mais de dez aplicativos para controlar a casa, e agora é uma tela só, feita para um tablet na parede. Tem planta 3D em Three.js, cenas por voz e regras automáticas. O Home Assistant faz a conversa com cada fabricante.</p>
-<ul><li>Modo demonstração: tudo é simulado no navegador</li><li>Servidor falso do Home Assistant (mock), para testar sem abrir o portão de verdade</li><li>CI com testes a cada mudança</li></ul>
+<ul><li>Modo demonstração: tudo é simulado no navegador</li><li>Servidor falso do Home Assistant (mock), para testar sem abrir o portão de verdade</li><li>71 testes de lógica e 45 cenários BDD em Robot Framework, no CI a cada mudança</li></ul>
 <div class="btns"><a class="btn" href="https://caducondo.github.io/dashboardAutoCasa/">Ver demonstração</a><a class="btn alt" href="https://github.com/CaduCondo/dashboardAutoCasa">Código</a></div></div>
 </div>
 
@@ -114,16 +114,16 @@ footer{padding:40px 0;color:var(--mut);text-align:center;border-top:1px solid va
 <div class="shot"><img src="imagens/cinehometv.jpg" alt="Tela de entrar do CineHomeTV, com teclado numérico para controle remoto"></div>
 <div><h3>📺 CineHomeTV</h3>
 <p>Um player de mídia para TV, com filmes, séries e TV ao vivo a partir da lista M3U do próprio usuário. Foi feito para o controle remoto e funciona no navegador. É um player genérico: não vem com nenhum conteúdo.</p>
-<ul><li>Cenários BDD em Robot Framework com Playwright, contra um provedor falso</li><li>Regras de segurança do Firebase e da API testadas em emulador</li><li>Mais de 170 Pull Requests, com CI antes de cada publicação</li></ul>
+<ul><li>310 cenários BDD em Robot Framework com Playwright, contra um provedor falso</li><li>404 testes unitários e 43 testes das regras do Firebase e da API em emulador</li><li>Mais de 230 Pull Requests, com CI antes de cada publicação</li></ul>
 <div class="btns"><a class="btn" href="https://caducondo.github.io/cineHomeTV/">Ver demonstração</a><a class="btn alt" href="https://github.com/CaduCondo/cineHomeTV">Código</a></div></div>
 </div>
 
 <div class="proj">
-<div class="shot"><img src="imagens/sitevendas.jpg" alt="Busca do siteVendas mostrando o menor preço de cada produto"></div>
+<div class="shot"><img src="imagens/sitevendas.jpg" alt="Tela inicial do siteVendas com ofertas, busca e carrinho"></div>
 <div><h3>🛒 siteVendas <span class="tag" style="font-size:12px;vertical-align:middle">em construção</span></h3>
-<p>Um comparador de preços de mercado que mostra o menor preço de cada produto entre vários supermercados, sem revelar de qual loja ele é. Um produto com nomes diferentes em cada loja vira um item só.</p>
-<ul><li>BDD com Playwright em três frentes: API, web e celular</li><li>Testes das regras: normalização, preço por litro e packs por unidade</li><li>Teste de fumaça em produção após cada publicação</li></ul>
-<div class="btns"><a class="btn alt" href="https://github.com/CaduCondo/siteVendas">Código</a></div></div>
+<p>Um comparador de preços de mercado que mostra o menor preço de cada produto entre vários supermercados, sem revelar de qual loja ele é. Um produto com nomes diferentes em cada loja vira um item só. A primeira fase já vai da busca ao pedido: catálogo, carrinho, cadastro, endereços e pagamento simulado.</p>
+<ul><li>81 cenários BDD com Playwright em três frentes: API, web e celular</li><li>64 testes das regras: normalização, preço por litro, packs e validação do pagamento</li><li>Teste de fumaça em produção após cada publicação</li></ul>
+<div class="btns"><a class="btn" href="https://sitevendas-seven.vercel.app">Ver demonstração</a><a class="btn alt" href="https://github.com/CaduCondo/siteVendas">Código</a></div></div>
 </div>
 </div></section>
 

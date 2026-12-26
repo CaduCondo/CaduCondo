@@ -43,16 +43,16 @@ Nenhum nasceu grande. Cada camada (banco, login, testes, CI, ambiente de teste) 
 
 | Projeto | O que é | Destaques de qualidade | Acesso |
 |---|---|---|---|
-| **Gestão de Locação de Imóveis** | Sistema para meu pai e minha irmã administrarem aluguéis: imóveis, inquilinos, contratos, recebimentos, multa e juros. | 21 funcionalidades em BDD, 230+ cenários (Cucumber + Playwright), testes unitários de cálculo, pipeline com smoke e suíte completa. | [Estudo de caso](https://caducondo.github.io/CaduCondo/#locacao) (código privado: sistema em produção) |
-| **[Meu Orçamento](https://github.com/CaduCondo/projetoOrcamento)** | Orçamento pessoal num único arquivo HTML, com login e dados na nuvem. Previsto × realizado e 16 gráficos. | 78 testes, testes das regras de segurança do Firestore, E2E em BDD em 3 ambientes, teste de mutação, pipelines de segurança. | [Abrir o app](https://caducondo.github.io/projetoOrcamento/) |
-| **[Painel da Casa](https://github.com/CaduCondo/dashboardAutoCasa)** | Uma tela só para a casa inteira, com planta 3D (Three.js) e Home Assistant por trás. | Modo demonstração, servidor falso do Home Assistant (mock) para testar sem mexer na casa de verdade, CI. | [Ver demonstração](https://caducondo.github.io/dashboardAutoCasa/) |
+| **Gestão de Locação de Imóveis** | Sistema para meu pai e minha irmã administrarem aluguéis: imóveis, inquilinos, contratos, recebimentos, multa e juros, rescisão, cauções e assinatura digital. | 25 funcionalidades em BDD, 266 cenários (Cucumber + Playwright), cerca de 320 testes unitários, dois ambientes com trava no CI, smoke como portão e conferência da produção. | [Estudo de caso](https://caducondo.github.io/CaduCondo/#locacao) (código privado: sistema em produção) |
+| **[Meu Orçamento](https://github.com/CaduCondo/projetoOrcamento)** | Orçamento pessoal num único arquivo HTML, com login e dados na nuvem. Previsto × realizado, 16 gráficos, funciona sem internet e tem APK Android. | 294 testes, 11 das regras de segurança do Firestore, 74 cenários E2E em BDD em 3 ambientes, teste de mutação, CSP e OWASP ZAP. | [Abrir o app](https://caducondo.github.io/projetoOrcamento/) |
+| **[Painel da Casa](https://github.com/CaduCondo/dashboardAutoCasa)** | Uma tela só para a casa inteira, com planta 3D (Three.js) e Home Assistant por trás. | Modo demonstração, servidor falso do Home Assistant (mock) para testar sem mexer na casa de verdade, 71 testes de lógica e 45 cenários BDD (Robot Framework) no CI. | [Ver demonstração](https://caducondo.github.io/dashboardAutoCasa/) |
 
 ### 🧪 Outros projetos
 
 | Projeto | O que é | Destaques de qualidade | Acesso |
 |---|---|---|---|
-| **[CineHomeTV](https://github.com/CaduCondo/cineHomeTV)** | Player de mídia para TV (filmes, séries e TV ao vivo a partir da lista M3U do usuário), feito para o controle remoto. | BDD em Robot Framework + Playwright com provedor falso, regras do Firebase testadas, 170+ PRs com CI. | [Ver demonstração](https://caducondo.github.io/cineHomeTV/) |
-| **[siteVendas](https://github.com/CaduCondo/siteVendas)** 🚧 | Comparador de preços de mercado: o menor preço de cada produto, sem mostrar a loja. | BDD com Playwright em API, web e celular, testes de normalização, smoke em produção. | Em construção |
+| **[CineHomeTV](https://github.com/CaduCondo/cineHomeTV)** | Player de mídia para TV (filmes, séries e TV ao vivo a partir da lista M3U do usuário), feito para o controle remoto. | 310 cenários BDD em Robot Framework + Playwright com provedor falso, 404 testes unitários, regras do Firebase testadas, 230+ PRs com CI. | [Ver demonstração](https://caducondo.github.io/cineHomeTV/) |
+| **[siteVendas](https://github.com/CaduCondo/siteVendas)** 🚧 | Comparador de preços de mercado: o menor preço de cada produto, sem mostrar a loja. Já vai da busca ao pedido, com pagamento simulado. | 81 cenários BDD com Playwright em API, web e celular, 64 testes das regras, smoke em produção. | [Ver demonstração](https://sitevendas-seven.vercel.app) |
 
 <p align="center">
   <img src="docs/imagens/painel-da-casa.png" width="49%" alt="Painel da Casa">

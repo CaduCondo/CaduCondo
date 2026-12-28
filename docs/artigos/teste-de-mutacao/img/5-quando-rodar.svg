@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="Segoe UI,system-ui,sans-serif">
+<rect width="800" height="380" fill="#f6f8fc"/>
+<text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#1b2a4a">Cada tipo de teste no seu momento</text>
+<g font-size="16">
+<g transform="translate(40,80)"><rect width="230" height="250" rx="14" fill="#fff" stroke="#d6deeb"/><text x="115" y="40" text-anchor="middle" font-weight="700" font-size="19" fill="#1b2a4a">Smoke</text><text x="115" y="66" text-anchor="middle" fill="#2f4a85">em todo envio</text><text x="20" y="110" fill="#4a5875">• cerca de 30 segundos</text><text x="20" y="138" fill="#4a5875">• o que não pode</text><text x="34" y="160" fill="#4a5875">quebrar nunca</text><text x="20" y="188" fill="#4a5875">• barra o pacote</text></g>
+<g transform="translate(285,80)"><rect width="230" height="250" rx="14" fill="#fff" stroke="#d6deeb"/><text x="115" y="40" text-anchor="middle" font-weight="700" font-size="19" fill="#1b2a4a">Suíte completa</text><text x="115" y="66" text-anchor="middle" fill="#2f4a85">se o smoke passou</text><text x="20" y="110" fill="#4a5875">• lógica, regras do</text><text x="34" y="132" fill="#4a5875">banco e navegador</text><text x="20" y="160" fill="#4a5875">• só publica se</text><text x="34" y="182" fill="#4a5875">tudo passar</text></g>
+<g transform="translate(530,80)"><rect width="230" height="250" rx="14" fill="#fff4e6" stroke="#c2410c"/><text x="115" y="40" text-anchor="middle" font-weight="700" font-size="19" fill="#9a3412">Mutação</text><text x="115" y="66" text-anchor="middle" fill="#9a3412">de tempos em tempos</text><text x="20" y="110" fill="#4a5875">• demora: roda o</text><text x="34" y="132" fill="#4a5875">cenário a cada defeito</text><text x="20" y="160" fill="#4a5875">• ao criar cenário novo</text><text x="20" y="188" fill="#4a5875">• antes de refatorar</text></g>
+</g>
+</svg>

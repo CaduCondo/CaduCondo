@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="Segoe UI,system-ui,sans-serif">
+<rect width="800" height="440" fill="#f6f8fc"/>
+<text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#1b2a4a">Teste de mutação em 4 passos</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b8aa8"/></marker></defs>
+<g font-size="15" fill="#1b2a4a" text-anchor="middle">
+<rect x="30" y="90" width="160" height="110" rx="12" fill="#fff" stroke="#d6deeb"/><text x="110" y="122" font-weight="700" font-size="17">1. Código certo</text><text x="110" y="150">os testes</text><text x="110" y="170">passam</text>
+<rect x="225" y="90" width="160" height="110" rx="12" fill="#fff4e6" stroke="#c2410c"/><text x="305" y="122" font-weight="700" font-size="17" fill="#9a3412">2. Estraga 1 ponto</text><text x="305" y="150">de propósito</text><text x="305" y="170">(o "mutante")</text>
+<rect x="420" y="90" width="160" height="110" rx="12" fill="#fff" stroke="#d6deeb"/><text x="500" y="122" font-weight="700" font-size="17">3. Roda o teste</text><text x="500" y="150">que deveria</text><text x="500" y="170">perceber</text>
+<rect x="615" y="90" width="160" height="110" rx="12" fill="#fff" stroke="#d6deeb"/><text x="695" y="122" font-weight="700" font-size="17">4. Restaura</text><text x="695" y="150">o código</text><text x="695" y="170">original</text>
+</g>
+<g stroke="#7b8aa8" stroke-width="3" marker-end="url(#a)"><line x1="192" y1="145" x2="220" y2="145"/><line x1="387" y1="145" x2="415" y2="145"/><line x1="582" y1="145" x2="610" y2="145"/></g>
+<g transform="translate(110,250)" font-size="16" text-anchor="middle">
+<rect width="270" height="150" rx="14" fill="#eaf7ee" stroke="#15803d"/>
+<text x="135" y="40" font-weight="700" font-size="19" fill="#15803d">O teste reprovou</text>
+<text x="135" y="72" fill="#1b2a4a">Mutante "morto".</text><text x="135" y="96" fill="#1b2a4a">O teste é bom:</text><text x="135" y="120" fill="#1b2a4a">ele pega esse defeito.</text>
+</g>
+<g transform="translate(420,250)" font-size="16" text-anchor="middle">
+<rect width="270" height="150" rx="14" fill="#fdecec" stroke="#b91c1c"/>
+<text x="135" y="40" font-weight="700" font-size="19" fill="#b91c1c">O teste passou</text>
+<text x="135" y="72" fill="#1b2a4a">Mutante "sobreviveu".</text><text x="135" y="96" fill="#1b2a4a">O teste é fraco:</text><text x="135" y="120" fill="#1b2a4a">precisa ser corrigido.</text>
+</g>
+</svg>

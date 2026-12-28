@@ -1,0 +1,29 @@
+:root{--azul:#1b2a4a;--azul2:#2f4a85;--acc:#5b8cff;--txt:#1f2937;--mut:#5b6478;--linha:#e3e8f0;--fundo:#ffffff;--card:#f6f8fc;--laranja:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.75 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--txt);background:var(--fundo)}
+a{color:var(--azul2)}
+.topo{background:#0b1020;color:#e7ecf5}
+.topo .wrap{display:flex;gap:18px;align-items:center;height:56px}
+.topo a{color:#9aa7c0;text-decoration:none;font-size:15px}.topo a:hover{color:#fff}
+.topo b{margin-right:auto;color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header.artigo{padding:56px 0 24px}
+.serie{display:inline-block;font-size:14px;font-weight:600;color:var(--laranja);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:clamp(30px,4.5vw,42px);line-height:1.2;margin:10px 0 14px;color:var(--azul)}
+.linha-fina{font-size:20px;color:var(--mut);margin:0}
+.meta{font-size:14px;color:var(--mut);margin-top:18px}
+h2{font-size:26px;line-height:1.3;color:var(--azul);margin:48px 0 12px}
+p,li{margin:0 0 16px}
+figure{margin:32px -40px;text-align:center}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--linha)}
+figcaption{font-size:15px;color:var(--mut);margin-top:8px}
+.destaque{background:var(--card);border-left:4px solid var(--azul2);padding:16px 20px;border-radius:0 10px 10px 0;margin:24px 0}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0 24px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+code{font-family:Consolas,monospace;font-size:.9em;background:var(--card);padding:1px 5px;border-radius:4px}
+.caixa-links{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;background:var(--azul2);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.btn.alt{background:#fff;color:var(--azul2);border:1px solid var(--linha)}
+footer{border-top:1px solid var(--linha);margin-top:56px;padding:28px 0;color:var(--mut);font-size:15px}
+@media(max-width:840px){figure{margin:28px 0}}

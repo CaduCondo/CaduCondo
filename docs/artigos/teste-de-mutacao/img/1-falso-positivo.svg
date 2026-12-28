@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Segoe UI,system-ui,sans-serif">
+<rect width="800" height="420" fill="#f6f8fc"/>
+<text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#1b2a4a">O mesmo resultado verde, duas histórias diferentes</text>
+<g transform="translate(60,80)">
+<rect width="300" height="290" rx="16" fill="#fff" stroke="#d6deeb"/>
+<text x="150" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2a4a">Teste que confere</text>
+<rect x="30" y="60" width="240" height="48" rx="8" fill="#eef3ff"/><text x="150" y="90" text-anchor="middle" font-size="16" fill="#1b2a4a">1. Lança um gasto de R$ 50</text>
+<rect x="30" y="118" width="240" height="48" rx="8" fill="#eef3ff"/><text x="150" y="148" text-anchor="middle" font-size="16" fill="#1b2a4a">2. Recarrega a página</text>
+<rect x="30" y="176" width="240" height="48" rx="8" fill="#eef3ff"/><text x="150" y="206" text-anchor="middle" font-size="16" fill="#1b2a4a">3. Confere: R$ 50 continua lá</text>
+<circle cx="150" cy="258" r="18" fill="#15803d"/><path d="M141 258l6 6 12-13" stroke="#fff" stroke-width="4" fill="none"/>
+</g>
+<g transform="translate(440,80)">
+<rect width="300" height="290" rx="16" fill="#fff" stroke="#d6deeb"/>
+<text x="150" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2a4a">Teste que só passa</text>
+<rect x="30" y="60" width="240" height="48" rx="8" fill="#eef3ff"/><text x="150" y="90" text-anchor="middle" font-size="16" fill="#1b2a4a">1. Lança um gasto de R$ 50</text>
+<rect x="30" y="118" width="240" height="48" rx="8" fill="#fff4e6" stroke="#c2410c" stroke-dasharray="6 5"/><text x="150" y="148" text-anchor="middle" font-size="16" fill="#9a3412">2. (não recarrega)</text>
+<rect x="30" y="176" width="240" height="48" rx="8" fill="#fff4e6" stroke="#c2410c" stroke-dasharray="6 5"/><text x="150" y="206" text-anchor="middle" font-size="16" fill="#9a3412">3. Confere o que está na tela</text>
+<circle cx="150" cy="258" r="18" fill="#15803d"/><path d="M141 258l6 6 12-13" stroke="#fff" stroke-width="4" fill="none"/>
+</g>
+<text x="400" y="400" text-anchor="middle" font-size="16" fill="#4a5875">Se o sistema parar de salvar, só o teste da esquerda percebe.</text>
+</svg>

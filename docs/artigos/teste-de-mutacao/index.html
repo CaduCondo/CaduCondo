@@ -17,23 +17,23 @@
 <p class="meta">Leitura de uns 8 minutos · <a href="slides.pdf">Ver em slides (PDF)</a></p>
 </header>
 
-<p>Todo time que automatiza testes conhece a sensação de olhar para o pipeline verde e respirar aliviado. Os testes passaram, então o sistema está funcionando. Só que essa conclusão tem um furo: o pipeline verde prova que os testes passaram, e não que eles olharam para o lugar certo.</p>
-<p>Um teste automatizado pode passar por dois motivos. O primeiro é o que a gente espera: o sistema funciona. O segundo é mais incômodo: o teste não confere aquilo que diz conferir. Nesse caso, ele vai continuar verde mesmo depois que o sistema quebrar. É o falso positivo, e ele é perigoso justamente porque não chama atenção.</p>
+<p>Quem trabalha com automação conhece o alívio de ver o pipeline todo verde. Com o tempo, porém, aprendi a desconfiar um pouco dele. O verde mostra que os testes passaram, mas isso não garante que eles estejam conferindo o que deveriam.</p>
+<p>Um teste pode passar porque o sistema funciona, que é o que todos esperamos, ou porque ele não confere aquilo que diz conferir. No segundo caso, continua verde mesmo depois que o sistema quebra. Esse falso positivo é perigoso justamente porque não chama a atenção de ninguém.</p>
 
 <figure><img src="img/1-falso-positivo.svg" alt="Dois testes com resultado verde: um recarrega a página e confere o valor gravado, o outro não recarrega e só confere a tela"><figcaption>Os dois terminam verdes. Só um deles protege contra o sistema parar de salvar.</figcaption></figure>
 
 <h2>De onde vem o falso positivo</h2>
-<p>Quase nunca é descuido. Na maioria das vezes, o teste foi escrito com pressa, revisado com pressa e passou na primeira vez. E aí ninguém mais desconfia dele. Os casos que eu mais vejo são estes:</p>
+<p>Raramente é descuido. Em geral, o teste foi escrito e revisado com pressa, passou na primeira execução e, a partir daí, ninguém mais desconfiou dele. Os casos que mais encontro são estes:</p>
 <ul>
 <li><strong>Falta a conferência.</strong> O teste executa os passos, mas não verifica o resultado, ou verifica algo genérico demais, como "a página abriu".</li>
 <li><strong>Confere o lugar errado.</strong> O exemplo da figura: o valor aparece na tela porque acabou de ser digitado, e não porque foi gravado.</li>
 <li><strong>Repetição automática esconde o problema.</strong> Com novas tentativas ligadas, um teste instável pode passar na segunda ou na terceira vez, e a falha nunca vira assunto.</li>
 <li><strong>Dados que mudam sozinhos.</strong> Um teste que depende da data de hoje ou de dados deixados por outro teste pode passar por sorte.</li>
 </ul>
-<p>Revisão de código ajuda, mas não resolve. Ninguém consegue olhar centenas de cenários e garantir, só lendo, que cada um pegaria o defeito que promete pegar. Para isso existe uma técnica antiga e pouco usada: o teste de mutação.</p>
+<p>Revisão de código ajuda, mas não resolve. Ninguém consegue olhar centenas de cenários e garantir, só lendo, que cada um pegaria o defeito que promete pegar. Para isso, existe uma técnica antiga e ainda pouco usada: o teste de mutação.</p>
 
 <h2>O que é teste de mutação</h2>
-<p>A ideia é simples: se eu quero saber se um teste pega um defeito, eu coloco esse defeito no código e vejo o que acontece. Cada versão estragada do código se chama mutante. Se o teste reprova, o mutante foi "morto" e o teste fez o trabalho dele. Se o teste continua passando, o mutante "sobreviveu", e eu acabei de descobrir um teste fraco.</p>
+<p>Para saber se um teste pega determinado defeito, eu coloco esse defeito no código e observo o resultado. Cada versão estragada do código se chama mutante. Se o teste reprova, o mutante foi "morto" e o teste fez o trabalho dele. Se o teste continua passando, o mutante "sobreviveu", e eu acabei de descobrir um teste fraco.</p>
 
 <figure><img src="img/2-como-funciona.svg" alt="Fluxo em quatro passos: código certo, estragar um ponto de propósito, rodar o teste que deveria perceber e restaurar o código. Se o teste reprovou, ele é bom; se passou, é fraco"><figcaption>O teste de mutação testa os próprios testes.</figcaption></figure>
 
@@ -68,7 +68,7 @@
 <li>o rótulo da opção de inverter os sinais dos valores.</li>
 </ul>
 <p>Nenhum teste reprovava quando esses pontos quebravam. Se eu tivesse refatorado sem saber disso, poderia ter quebrado qualquer um dos três e o pipeline continuaria verde. Escrevi os testes que faltavam e conferi que eles passavam no código antigo, que reprovavam com o defeito e que passavam de novo no código novo. Só depois disso a refatoração começou.</p>
-<div class="destaque">Teste de mutação não aumenta a quantidade de testes. Ele aumenta a confiança nos testes que já existem, e mostra exatamente onde ela está faltando.</div>
+<div class="destaque">O teste de mutação não serve para aumentar a quantidade de testes. Ele mostra em quais pontos os testes que já existem não estão protegendo o sistema.</div>
 
 <h2>Outras proteções contra o falso positivo</h2>
 <p>A mutação é a conferência final, mas ela funciona melhor junto com alguns cuidados na hora de escrever os cenários. No Meu Orçamento eu sigo estes:</p>
@@ -93,7 +93,7 @@
 <p>Em um time, eu não começaria com 66 defeitos. Começaria com cinco ou dez, escolhidos pela análise de risco: os pontos em que um erro custa mais caro, como cálculo de valores, gravação de dados e permissões. Já é o bastante para descobrir se os testes mais importantes estão protegendo de verdade.</p>
 
 <h2>Para fechar</h2>
-<p>Quantidade de testes e cobertura de código são números fáceis de mostrar, mas nenhum deles diz se os testes pegam defeitos. O teste de mutação responde exatamente essa pergunta. Para quem trabalha com qualidade, essa é a pergunta que importa: não "quantos testes nós temos", e sim "se isso quebrar amanhã, alguém vai saber?".</p>
+<p>Quantidade de testes e cobertura de código são números fáceis de apresentar, mas nenhum deles mostra se os testes realmente pegam defeitos. O teste de mutação ajuda a responder justamente isso. Para mim, mais importante do que saber quantos testes existem é ter certeza de que alguém vai ser avisado quando algo quebrar.</p>
 
 <div class="caixa-links">
 <a class="btn" href="slides.pdf">Ver em slides (PDF)</a>

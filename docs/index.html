@@ -41,16 +41,16 @@ footer{padding:40px 0;color:var(--mut);text-align:center;border-top:1px solid va
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>CaDu</b><a href="#sobre" class="hide">Sobre</a><a href="#projetos">Projetos</a><a href="#automacao">Automação</a><a href="https://github.com/CaduCondo">GitHub</a><a href="https://www.linkedin.com/in/carlos-eduardo-pires-uva/">LinkedIn</a></div></nav>
+<nav><div class="wrap"><b>CaDu</b><a href="#sobre" class="hide">Sobre</a><a href="#projetos">Projetos</a><a href="#automacao">Automação</a><a href="artigos/">Artigos</a><a href="https://github.com/CaduCondo">GitHub</a><a href="https://www.linkedin.com/in/carlos-eduardo-pires-uva/">LinkedIn</a></div></nav>
 
 <header><div class="wrap">
-<h1>Qualidade começa na primeira conversa,<br>não no fim da esteira.</h1>
-<p class="lead">Sou o CaDu, QA sênior e líder de qualidade. São quase 20 anos em TI, uns 14 com testes e uns 6 liderando times de QA, automação e desenvolvimento.</p>
+<h1>CaDu, QA sênior e<br>líder de qualidade</h1>
+<p class="lead">São quase 20 anos em TI: cerca de 14 trabalhando com testes e 6 liderando times de QA, automação e desenvolvimento. Aqui estão os projetos que desenvolvi e os artigos que escrevo sobre qualidade de software.</p>
 <div class="tags"><span class="tag">Estratégia de testes</span><span class="tag">Automação Web · API · Mobile · Performance</span><span class="tag">BDD</span><span class="tag">CI/CD</span><span class="tag">Scrum e Kanban</span><span class="tag">Liderança técnica</span><span class="tag">IA com responsabilidade</span></div>
 </div></header>
 
 <section id="sobre"><div class="wrap">
-<h2>O que eu faço</h2><p class="sub">Quatro frentes que se completam.</p>
+<h2>O que eu faço</h2><p class="sub">As áreas em que eu mais atuo.</p>
 <div class="grid">
 <div class="card"><h3>🔎 Estratégia de qualidade</h3><p>Análise de risco para decidir o que testar primeiro, níveis e tipos de teste, smoke, reteste e regressão, e o QA participando desde o refinamento.</p></div>
 <div class="card"><h3>🤖 Automação com propósito</h3><p>Automatizar o que se repete e dá retorno. Testes em CI, massa de dados planejada e relatório que vira indicador para a gestão.</p></div>
@@ -60,8 +60,8 @@ footer{padding:40px 0;color:var(--mut);text-align:center;border-top:1px solid va
 </div></section>
 
 <section id="projetos"><div class="wrap">
-<h2>Sistemas que construí para a minha própria vida</h2>
-<p class="sub">Nenhum nasceu grande. Banco, login, testes, CI e ambiente de teste foram entrando à medida que cada necessidade apareceu.</p>
+<h2>Projetos pessoais</h2>
+<p class="sub">Sistemas que desenvolvi para necessidades reais da minha família. Todos começaram simples e foram ganhando banco de dados, testes automatizados, CI e ambiente de teste conforme cresceram.</p>
 
 <div class="proj" id="locacao">
 <div class="shot"><svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" role="img" aria-label="Arquitetura do sistema de locação">
@@ -86,7 +86,7 @@ footer{padding:40px 0;color:var(--mut);text-align:center;border-top:1px solid va
 <text x="320" y="370" text-anchor="middle" fill="#9aa7c0" font-size="12">Extras: recibos e relatórios em PDF e Excel, envio de e-mail, permissões por perfil</text>
 </g></svg></div>
 <div><h3>🏢 Gestão de Locação de Imóveis</h3>
-<p>Construí este sistema para o meu pai e a minha irmã administrarem aluguéis. Antes, tudo era feito em planilha e caderno. Ele reúne imóveis, inquilinos, contratos e recebimentos do mês, com multa e juros calculados, rescisão com recibo, cauções e assinatura digital do contrato.</p>
+<p>Desenvolvi este sistema para o meu pai e a minha irmã administrarem os aluguéis da família, que antes eram controlados em planilha e caderno. Ele reúne imóveis, inquilinos, contratos e recebimentos do mês, com multa e juros calculados, rescisão com recibo, cauções e assinatura digital do contrato.</p>
 <ul><li>Cenários escritos em português, na linguagem do negócio</li><li>Cerca de 320 testes unitários nas regras de cálculo, onde um centavo errado vira conversa difícil com o inquilino</li><li>Dois ambientes (teste e produção), cada um com o seu banco, e uma trava no CI que impede um de falar com o banco do outro</li><li>Pipeline com smoke como portão, suíte completa e conferência da produção depois de cada deploy</li></ul>
 <p class="note">Sistema em produção, com dados reais. O código fica privado, mas posso apresentá-lo numa conversa.</p></div>
 </div>
@@ -102,13 +102,13 @@ footer{padding:40px 0;color:var(--mut);text-align:center;border-top:1px solid va
 <div class="proj">
 <div class="shot"><img src="imagens/painel-da-casa.png" alt="Painel da Casa com câmeras, luzes, piscina, ar-condicionado e cenas"></div>
 <div><h3>🏠 Painel da Casa</h3>
-<p>Eram mais de dez aplicativos para controlar a casa, e agora é uma tela só, feita para um tablet na parede. Tem planta 3D em Three.js, cenas por voz e regras automáticas. O Home Assistant faz a conversa com cada fabricante.</p>
+<p>Uma tela única, num tablet na parede, para controlar a casa inteira, no lugar de mais de dez aplicativos diferentes. Tem planta 3D em Three.js, cenas por voz e regras automáticas. O Home Assistant faz a conversa com cada fabricante.</p>
 <ul><li>Modo demonstração: tudo é simulado no navegador</li><li>Servidor falso do Home Assistant (mock), para testar sem abrir o portão de verdade</li><li>71 testes de lógica e 45 cenários BDD em Robot Framework, no CI a cada mudança</li></ul>
 <div class="btns"><a class="btn" href="https://caducondo.github.io/dashboardAutoCasa/">Ver demonstração</a><a class="btn alt" href="https://github.com/CaduCondo/dashboardAutoCasa">Código</a></div></div>
 </div>
 
 <h2 style="margin-top:24px">Outros projetos</h2>
-<p class="sub">Projetos pessoais com o mesmo cuidado de qualidade.</p>
+<p class="sub">Projetos em andamento, com o mesmo cuidado com testes.</p>
 
 <div class="proj">
 <div class="shot"><img src="imagens/cinehometv.jpg" alt="Tela de entrar do CineHomeTV, com teclado numérico para controle remoto"></div>
@@ -125,6 +125,14 @@ footer{padding:40px 0;color:var(--mut);text-align:center;border-top:1px solid va
 <ul><li>81 cenários BDD com Playwright em três frentes: API, web e celular</li><li>64 testes das regras: normalização, preço por litro, packs e validação do pagamento</li><li>Teste de fumaça em produção após cada publicação</li></ul>
 <div class="btns"><a class="btn" href="https://sitevendas-seven.vercel.app">Ver demonstração</a><a class="btn alt" href="https://github.com/CaduCondo/siteVendas">Código</a></div></div>
 </div>
+</div></section>
+
+<section id="artigos"><div class="wrap">
+<h2>Artigos</h2><p class="sub">Textos sobre QA, automação de testes e times ágeis, com exemplos dos meus projetos. Cada um também tem uma versão em slides.</p>
+<div class="grid">
+<a class="card" href="artigos/teste-de-mutacao/" style="text-decoration:none;color:inherit"><h3>Teste passando não quer dizer teste bom</h3><p>Como eu confiro se os meus testes realmente pegam defeitos, estragando o sistema de propósito.</p></a>
+</div>
+<p style="margin-top:16px"><a href="artigos/">Ver todos os artigos</a></p>
 </div></section>
 
 <section id="automacao"><div class="wrap">

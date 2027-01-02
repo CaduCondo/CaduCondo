@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste passando não quer dizer teste bom · CaDu</title>
+<meta name="description" content="Como eu uso teste de mutação para conferir se os meus testes realmente pegam defeitos, com exemplos reais do Meu Orçamento.">
+<link rel="stylesheet" href="../artigo.css">
+</head>
+<body>
+<div class="topo"><div class="wrap"><b>CaDu</b><a href="../../">Portfólio</a><a href="../">Artigos</a><a href="https://www.linkedin.com/in/carlos-eduardo-pires-uva/">LinkedIn</a></div></div>
+<main class="wrap">
+<header class="artigo">
+<span class="serie">Automação de testes · Meu Orçamento</span>
+<h1>Teste passando não quer dizer teste bom</h1>
+<p class="linha-fina">Como eu confiro se os meus testes realmente pegam defeitos, estragando o sistema de propósito.</p>
+<p class="meta">Leitura de uns 8 minutos · <a href="slides.pdf">Ver em slides (PDF)</a></p>
+</header>
+
+<p>Quem trabalha com automação conhece o alívio de ver o pipeline todo verde. Com o tempo, porém, aprendi a desconfiar um pouco dele. O verde mostra que os testes passaram, mas isso não garante que eles estejam conferindo o que deveriam.</p>
+<p>Um teste pode passar porque o sistema funciona, que é o que todos esperamos, ou porque ele não confere aquilo que diz conferir. No segundo caso, continua verde mesmo depois que o sistema quebra. Esse falso positivo é perigoso justamente porque não chama a atenção de ninguém.</p>
+
+<figure><img src="img/1-falso-positivo.svg" alt="Dois testes com resultado verde: um recarrega a página e confere o valor gravado, o outro não recarrega e só confere a tela"><figcaption>Os dois terminam verdes. Só um deles protege contra o sistema parar de salvar.</figcaption></figure>
+
+<h2>De onde vem o falso positivo</h2>
+<p>Raramente é descuido. Em geral, o teste foi escrito e revisado com pressa, passou na primeira execução e, a partir daí, ninguém mais desconfiou dele. Os casos que mais encontro são estes:</p>
+<ul>
+<li><strong>Falta a conferência.</strong> O teste executa os passos, mas não verifica o resultado, ou verifica algo genérico demais, como "a página abriu".</li>
+<li><strong>Confere o lugar errado.</strong> O exemplo da figura: o valor aparece na tela porque acabou de ser digitado, e não porque foi gravado.</li>
+<li><strong>Repetição automática esconde o problema.</strong> Com novas tentativas ligadas, um teste instável pode passar na segunda ou na terceira vez, e a falha nunca vira assunto.</li>
+<li><strong>Dados que mudam sozinhos.</strong> Um teste que depende da data de hoje ou de dados deixados por outro teste pode passar por sorte.</li>
+</ul>
+<p>Revisão de código ajuda, mas não resolve. Ninguém consegue olhar centenas de cenários e garantir, só lendo, que cada um pegaria o defeito que promete pegar. Para isso, existe uma técnica antiga e ainda pouco usada: o teste de mutação.</p>
+
+<h2>O que é teste de mutação</h2>
+<p>Para saber se um teste pega determinado defeito, eu coloco esse defeito no código e observo o resultado. Cada versão estragada do código se chama mutante. Se o teste reprova, o mutante foi "morto" e o teste fez o trabalho dele. Se o teste continua passando, o mutante "sobreviveu", e eu acabei de descobrir um teste fraco.</p>
+
+<figure><img src="img/2-como-funciona.svg" alt="Fluxo em quatro passos: código certo, estragar um ponto de propósito, rodar o teste que deveria perceber e restaurar o código. Se o teste reprovou, ele é bom; se passou, é fraco"><figcaption>O teste de mutação testa os próprios testes.</figcaption></figure>
+
+<p>Existem ferramentas prontas que fazem isso no nível do código, trocando um <code>+</code> por <code>-</code> ou um <code>&gt;</code> por <code>&gt;=</code>, como o Stryker para JavaScript e o PIT para Java. Elas são ótimas para testes unitários. No meu caso, eu queria a mesma garantia para os cenários de ponta a ponta, que rodam no navegador. Então montei um script próprio.</p>
+
+<h2>Como eu faço no Meu Orçamento</h2>
+<p>O Meu Orçamento é o sistema de controle de orçamento pessoal que eu desenvolvo e uso no dia a dia. Ele tem um arquivo com uma lista de defeitos planejados. Cada item da lista diz três coisas: em que arquivo está o trecho, qual é o trecho certo e por qual versão estragada ele vai ser trocado. Também diz qual cenário <strong>tem que reprovar</strong> quando esse defeito aparece.</p>
+<p>O script percorre a lista, um defeito de cada vez. Ele troca o trecho, roda só o cenário indicado, confere que ele reprovou e devolve o código original, aconteça o que acontecer. No fim, mostra quais mutantes sobreviveram. Hoje a lista tem 66 defeitos.</p>
+
+<figure><img src="img/3-exemplo-real.svg" alt="O código que salva os dados é trocado por uma função vazia, e o cenário que lança um gasto e recarrega a página precisa reprovar"><figcaption>Um dos 66 defeitos da lista: o sistema para de salvar.</figcaption></figure>
+
+<p>Alguns exemplos reais da lista, para dar uma ideia do que entra nela:</p>
+<table>
+<thead><tr><th>Defeito plantado</th><th>Cenário que precisa reprovar</th></tr></thead>
+<tbody>
+<tr><td>Salvar deixa de gravar os dados</td><td>Lançar um gasto já pago soma no total pago e continua lá depois de recarregar</td></tr>
+<tr><td>A última parcela de uma compra parcelada é calculada um mês antes</td><td>Fatura do cartão com compra parcelada mostra as parcelas que faltam nos próximos meses</td></tr>
+<tr><td>Uma categoria renomeada usa a lista antiga de categorias</td><td>Renomear uma categoria com histórico mostra uma linha só, com o nome novo</td></tr>
+<tr><td>A importação de extrato esquece o que já foi importado</td><td>Importar o mesmo extrato de novo não duplica nada</td></tr>
+<tr><td>A regra do banco aceita um feedback de qualquer tamanho</td><td>Uma pessoa envia feedback, não consegue ler de volta, e o administrador lê em Ajustes</td></tr>
+</tbody>
+</table>
+<p>Repare que a lista não testa só código da tela. Ela também estraga as regras de segurança do banco de dados. Se alguém abrir a leitura de um dado que deveria ser privado, um cenário tem que reprovar.</p>
+
+<figure><img src="img/4-numeros.svg" alt="294 testes de lógica, 74 cenários BDD, 66 defeitos plantados e 11 testes das regras de segurança"><figcaption>Os números de hoje. O que importa não é a quantidade, e sim saber que cada cenário pega o que promete pegar.</figcaption></figure>
+
+<h2>O que ele já encontrou</h2>
+<p>O melhor momento para usar teste de mutação é antes de uma refatoração. Quando eu reorganizei a janela de importar arquivo, o objetivo era mudar o código sem mudar nada do comportamento. Antes de começar, rodei os defeitos plantados naquela parte. Três deles sobreviveram:</p>
+<ul>
+<li>a mensagem com o resultado da importação;</li>
+<li>o resumo "Marcados X de Y", quando há itens que já tinham sido importados;</li>
+<li>o rótulo da opção de inverter os sinais dos valores.</li>
+</ul>
+<p>Nenhum teste reprovava quando esses pontos quebravam. Se eu tivesse refatorado sem saber disso, poderia ter quebrado qualquer um dos três e o pipeline continuaria verde. Escrevi os testes que faltavam e conferi que eles passavam no código antigo, que reprovavam com o defeito e que passavam de novo no código novo. Só depois disso a refatoração começou.</p>
+<div class="destaque">O teste de mutação não serve para aumentar a quantidade de testes. Ele mostra em quais pontos os testes que já existem não estão protegendo o sistema.</div>
+
+<h2>Outras proteções contra o falso positivo</h2>
+<p>A mutação é a conferência final, mas ela funciona melhor junto com alguns cuidados na hora de escrever os cenários. No Meu Orçamento eu sigo estes:</p>
+<ul>
+<li><strong>Data fixa.</strong> Os testes rodam sempre na mesma data, para nenhum resultado depender do dia em que rodaram.</li>
+<li><strong>Navegador novo a cada cenário.</strong> Um cenário não herda dados nem sessão do anterior.</li>
+<li><strong>Erro no console reprova.</strong> Se a página registrar um erro, o cenário falha, mesmo que a tela pareça certa.</li>
+<li><strong>Sem nova tentativa automática.</strong> Um cenário instável aparece como falha e vira investigação, em vez de passar escondido.</li>
+<li><strong>Recarregar para provar que gravou.</strong> Tudo que diz "foi salvo" é conferido depois de recarregar a página.</li>
+</ul>
+
+<h2>Quando vale a pena, e quando não vale</h2>
+<p>Teste de mutação custa tempo. Cada defeito exige rodar de novo pelo menos um cenário, e no navegador isso não é rápido. Por isso ele não roda a cada envio de código. A cada envio roda o smoke, que leva cerca de 30 segundos, e depois a suíte completa. A mutação fica para momentos específicos:</p>
+
+<figure><img src="img/5-quando-rodar.svg" alt="Smoke em todo envio, suíte completa se o smoke passou e mutação de tempos em tempos, ao criar cenário novo e antes de refatorar"><figcaption>Cada verificação tem o seu momento. A mutação não precisa rodar sempre para ser útil.</figcaption></figure>
+
+<ul>
+<li>quando eu escrevo um cenário novo, para provar que ele pega o que promete;</li>
+<li>antes de uma refatoração, para saber onde estou descoberto;</li>
+<li>de tempos em tempos, porque o sistema muda e um teste que era bom pode ficar fraco.</li>
+</ul>
+<p>Em um time, eu não começaria com 66 defeitos. Começaria com cinco ou dez, escolhidos pela análise de risco: os pontos em que um erro custa mais caro, como cálculo de valores, gravação de dados e permissões. Já é o bastante para descobrir se os testes mais importantes estão protegendo de verdade.</p>
+
+<h2>Para fechar</h2>
+<p>Quantidade de testes e cobertura de código são números fáceis de apresentar, mas nenhum deles mostra se os testes realmente pegam defeitos. O teste de mutação ajuda a responder justamente isso. Para mim, mais importante do que saber quantos testes existem é ter certeza de que alguém vai ser avisado quando algo quebrar.</p>
+
+<div class="caixa-links">
+<a class="btn" href="slides.pdf">Ver em slides (PDF)</a>
+<a class="btn alt" href="https://github.com/CaduCondo/projetoOrcamento/blob/main/e2e/verificar-mutacoes.py">Ver o script no GitHub</a>
+<a class="btn alt" href="https://caducondo.github.io/projetoOrcamento/">Abrir o Meu Orçamento</a>
+</div>
+</main>
+<footer><div class="wrap">CaDu · QA sênior e líder de qualidade · <a href="../../">Voltar ao portfólio</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="Segoe UI,system-ui,sans-serif">
+<rect width="800" height="360" fill="#f6f8fc"/>
+<text x="400" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#1b2a4a">O Meu Orçamento hoje</text>
+<g text-anchor="middle">
+<g transform="translate(40,80)"><rect width="165" height="180" rx="14" fill="#fff" stroke="#d6deeb"/><text x="82" y="84" font-size="48" font-weight="800" fill="#2f4a85">294</text><text x="82" y="120" font-size="16" fill="#4a5875">testes de</text><text x="82" y="142" font-size="16" fill="#4a5875">lógica</text></g>
+<g transform="translate(225,80)"><rect width="165" height="180" rx="14" fill="#fff" stroke="#d6deeb"/><text x="82" y="84" font-size="48" font-weight="800" fill="#2f4a85">74</text><text x="82" y="120" font-size="16" fill="#4a5875">cenários BDD</text><text x="82" y="142" font-size="16" fill="#4a5875">no navegador</text></g>
+<g transform="translate(410,80)"><rect width="165" height="180" rx="14" fill="#fff4e6" stroke="#c2410c"/><text x="82" y="84" font-size="48" font-weight="800" fill="#c2410c">66</text><text x="82" y="120" font-size="16" fill="#4a5875">defeitos</text><text x="82" y="142" font-size="16" fill="#4a5875">plantados</text></g>
+<g transform="translate(595,80)"><rect width="165" height="180" rx="14" fill="#fff" stroke="#d6deeb"/><text x="82" y="84" font-size="48" font-weight="800" fill="#2f4a85">11</text><text x="82" y="120" font-size="16" fill="#4a5875">testes das regras</text><text x="82" y="142" font-size="16" fill="#4a5875">de segurança</text></g>
+</g>
+<text x="400" y="310" text-anchor="middle" font-size="17" fill="#1b2a4a">Cada um dos 66 defeitos tem um cenário que precisa reprovar quando ele aparece.</text>
+</svg>
